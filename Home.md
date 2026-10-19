@@ -32,7 +32,7 @@ Deep-dive into the Electron runtime, IPC bridge, dynamic port negotiation (8000�
 ### 3. [🎨 12 Visual Studios Guide](Visual-Studios)
 Detailed guide to every integrated designer studio:
 * **Shields.io Badges Studio**
-* **Mermaid Architecture Studio**
+* **Mermaid Architecture Studio** *(✨ Overhauled in v1.1.4: 7 visual builders, 8 themes, Monaco tokenizer & pan/zoom)*
 * **Visual Markdown Table Studio**
 * **Code Snippets & GitHub Callouts Studio**
 * **Hero Images, Banners & Window Frames**

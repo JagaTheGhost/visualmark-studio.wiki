@@ -14,12 +14,32 @@ VisualMark Studio features **12 dedicated visual designer environments** accessi
   * Instant GFM badge markdown generation and preview.
 
 ### 2. Mermaid Architecture Studio (`diagrams.studio`)
-* **Purpose:** Visual and code-driven architecture diagrams.
-* **Features:**
-  * Live rendering of Flowcharts, Sequence diagrams, Class diagrams, State diagrams, Entity Relationship (ER) diagrams, and Git graphs.
-  * Real-time syntax validation with error hints.
-  * Theme switcher (Dark Obsidian, Forest, Neutral, Default).
-  * Direct export to SVG, PNG, and Mermaid markdown blocks.
+* **Purpose:** High-fidelity visual diagram designer and code engine for cloud topologies, system architectures, and workflows.
+* **7 Specialized Visual Builders (with 2-Way Synchronization):**
+  * **Flowcharts:** Microservices topologies, subgraphs, direction switches (`TD`, `LR`, `RL`, `BT`), custom node shapes (rectangle, rounded, stadium, cylinder, circle, diamond, hexagon, asymmetry), and directional link styling.
+  * **Sequence Diagrams:** Visual protocol handshakes with actor lifelines, message types (solid, dashed, async, return), activation blocks, notes, and loops.
+  * **ER Models:** Relational database schema designer with entity definitions, primary keys (`PK`), foreign keys (`FK`), column data types, and cardinality links (one-to-one, one-to-many, many-to-many).
+  * **Class Diagrams:** UML class hierarchies with visibility indicators (`+`, `-`, `#`, `~`), fields, methods, inheritance, composition, and aggregation.
+  * **State Machines:** Finite state diagrams with composite states, event triggers, guards, entry/exit actions, and fork/join transitions.
+  * **Git Graphs:** Visual branch lifelines (`main`, `develop`, `feature/*`), commits with tags, merges, and cherry-picks.
+  * **Mindmaps:** Multi-level hierarchical roadmaps and knowledge trees with icons.
+* **8 Curated High-DPI Diagram Themes:**
+  * **Midnight Obsidian** (Deep dark `#090d16` with neon indigo `#6366f1`).
+  * **Tokyo Night** (Cyan `#06b6d4` & violet glow).
+  * **Cyber Neon** (Terminal emerald `#22c55e` & dark slate).
+  * **Forest Emerald** (Deep green `#10b981` & sage).
+  * **Dracula** (Classic purple `#a855f7` & midnight).
+  * **Monokai Pro** (Amber `#f59e0b` & charcoal).
+  * **Sunset Horizon** (Rose `#f43f5e` & coral).
+  * **GitHub Slate Light** (Clean high-contrast light mode `#f8fafc`).
+* **Monaco Mermaid Integration (`monacoMermaid.js`):**
+  * Custom Monarch syntax tokenizer providing native syntax highlighting for raw Mermaid keywords, directions, arrows, and bracket pairs in Monaco.
+* **Interactive Canvas & Vector Export:**
+  * Fluid pan and zoom (10% to 500%), reset view, and fit-to-screen controls.
+  * Canvas grid backdrop toggle.
+  * 1-click export to standalone vector SVG, high-res PNG, or GFM code blocks.
+* **Architecture Blueprint Presets:**
+  * Ready-to-use production blueprints for Microservices with API Gateways, OAuth2 flows, E-Commerce schemas, Redux state lifecycles, and GitFlow branches.
 
 ### 3. Visual Markdown Table Studio (`tables.studio`)
 * **Purpose:** Spreadsheet-like table editor.
