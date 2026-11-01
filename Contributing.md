@@ -26,7 +26,7 @@ You can contribute to VisualMark Studio in many ways:
 3. **Commit Messages:** Follow conventional commits:
    * `feat: add SVG export option to diagrams studio`
    * `fix: prevent race condition during sidecar port binding`
-   * `docs: update deployment instructions for portable binary`
+   * `docs: update deployment instructions for desktop installers`
 4. **Run Verification Tests:** Ensure your changes do not break existing functionality:
    ```bash
    # Backend API tests

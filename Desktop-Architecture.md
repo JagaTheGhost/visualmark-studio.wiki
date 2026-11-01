@@ -31,7 +31,7 @@ VisualMark Studio is designed as a **native Code + Visual desktop IDE** (modeled
                                  │ HTTP (http://127.0.0.1:8000..8030)
                                  │ Dynamic port negotiation & fallback
 ┌────────────────────────────────┴─────────────────────────────────┐
-│            Standalone Python FastAPI Daemon (server.exe)         │
+│            Standalone Python FastAPI Daemon (server.exe / server)         │
 │  - Frozen via PyInstaller (runs without Python pre-installed)    │
 │  - Conflict-resilient port binding (--port <activePort>)         │
 │  - Deep AST scanning, multi-file suites & documentation AI       │

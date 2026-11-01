@@ -1,21 +1,21 @@
 # 📦 Packaging & Distribution Guide
 
-VisualMark Studio compiles into fully standalone desktop executables and installers that run completely offline without requiring Node.js or Python to be pre-installed on the user's machine.
+VisualMark Studio compiles into fully standalone desktop executables and installers across Windows, Linux, and macOS without requiring Node.js or Python to be pre-installed on the user's machine.
 
 ---
 
 ## 🛠️ Build Pipeline Overview
 
 ```
-[FastAPI Python Code] ──(PyInstaller)──> [server.exe Sidecar]
+[FastAPI Python Code] ──(PyInstaller)──> [server.exe / server Sidecar]
                                                 │
 [React 18 / Monaco]   ──(Vite Build)───> [dist/ HTML/JS]
                                                 │
                                        (Electron-Builder)
                                                 │
-                    ┌───────────────────────────┴───────────────────────────┐
-                    ▼                                                       ▼
-        [Portable Standalone .exe]                            [NSIS Full Setup Installer]
+                    ┌───────────────────────────┼───────────────────────────┐
+                    ▼                           ▼                           ▼
+            [Windows NSIS Setup]       [Linux AppImage & deb]         [macOS DMG & Zip]
 ```
 
 ---
@@ -23,15 +23,15 @@ VisualMark Studio compiles into fully standalone desktop executables and install
 ## 🚀 Step-by-Step Build Instructions
 
 ### Step 1: Compile the Python Sidecar Daemon
-The FastAPI documentation engine must first be frozen into a standalone binary:
+The FastAPI documentation engine is frozen into a standalone binary (`server.exe` on Windows, `server` on Linux/macOS):
 
 ```bash
 cd backend
 python build_sidecar.py
 ```
 
-* **Output Artifact:** `frontend/resources/backend-sidecar/server.exe`
-* *Note:* This step requires PyInstaller (`pip install pyinstaller`).
+* **Output Artifact:** `frontend/resources/backend-sidecar/server/`
+* *Note:* Requires PyInstaller (`pip install pyinstaller`). Automatically applies `chmod +x` permissions on Unix platforms.
 
 ---
 
@@ -49,37 +49,47 @@ npm run build
 
 ### Step 3: Package the Desktop Application
 
-#### Target A: Portable Standalone Executable (Zero Install)
-Creates a single `.exe` file that can be run from any folder, USB drive, or cloud directory without installation:
+#### Target A: Windows Setup Installer (NSIS)
+Creates a complete per-user setup wizard with Start Menu shortcuts, Desktop icons, auto-updater integration, and `.md` file associations without requiring Administrator elevation:
 
 ```bash
-npm run electron:build:portable
-```
-* **Output Artifact:** `frontend/release/VisualMark-Studio-Portable.exe`
-
-#### Target B: Full Windows Installer (NSIS)
-Creates a complete setup wizard with Start Menu shortcuts, Desktop icons, and file association:
-
-```bash
-npm run electron:build:installer
+npm run electron:dist:win
 ```
 * **Output Artifact:** `frontend/release/VisualMark-Studio-Setup.exe`
 
-#### Target C: Build Both Targets
-To generate both portable and installer packages concurrently:
+#### Target B: Linux (AppImage & Debian Package)
+Creates a universal plug-and-play AppImage that runs on any Linux distribution with zero install, plus a `.deb` package:
 
 ```bash
-npm run electron:build
+npm run electron:dist:linux
+```
+* **Output Artifacts:** `frontend/release/VisualMark-Studio-<version>-x64.AppImage`, `frontend/release/VisualMark-Studio-<version>-x64.deb`
+
+#### Target C: macOS (Apple Silicon & Intel DMG)
+Creates standard drag-and-drop `.dmg` installers and `.zip` archives for both Apple Silicon (`arm64`) and Intel (`x64`):
+
+```bash
+npm run electron:dist:mac
+```
+* **Output Artifacts:** `frontend/release/VisualMark-Studio-<version>-<arch>.dmg`
+
+#### Target D: Build for Current Host OS
+```bash
+npm run electron:dist
 ```
 
 ---
 
-## 🛡️ Windows SmartScreen Guidance
+## 🛡️ Operating System Security Guidance
 
-Because VisualMark Studio is open-source and distributed without an expensive corporate Extended Validation (EV) code-signing certificate, Windows SmartScreen may display an *"Unrecognized app"* warning on initial launch.
+### Windows SmartScreen
+Because VisualMark Studio is open-source and distributed without an expensive corporate EV code-signing certificate, Windows SmartScreen may display an *"Unrecognized app"* warning on initial launch:
+* **For Users:** Click **More info** → **Run anyway** to launch the installer.
 
-* **For Users:** Click **More info** $\rightarrow$ **Run anyway** to launch the application.
-* The application code is 100% open source, inspectable, and runs locally with zero telemetry.
+### macOS Gatekeeper
+macOS Gatekeeper blocks unnotarized binaries by default:
+* **For Users:** Right-click `VisualMark Studio.app` in `/Applications` → select **Open** → click **Open Anyway**.
+* Alternatively, run in Terminal: `xattr -cr /Applications/VisualMark\ Studio.app`
 
 ---
 

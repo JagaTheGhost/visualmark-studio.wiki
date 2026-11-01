@@ -6,6 +6,8 @@ All notable changes, architectural milestones, and fixes for **VisualMark Studio
 
 ## 📑 Version Index
 
+* **[Version 1.2.1 (2026-10-31)](#121---2026-10-31)** — 🛡️ Multi-Platform Desktop Releases, Security Confinement & Zero-Telemetry Transparency
+* **[Version 1.2.0 (2026-10-25)](#120---2026-10-25)** — 🎨 10-Theme Palette Suite, Multi-OS Expansion, Welcome Hub & Security Hardening
 * **[Version 1.1.4 (2026-10-19)](#114---2026-10-19)** — 📊 Diagram Studio Rebuild: 7 Visual Builders, 8 Themes & Monaco Tokenizer
 * **[Version 1.1.3 (2026-10-19)](#113---2026-10-19)** — Packaging Pipeline Modernization & Asset Resolution
 * **[Version 1.1.2 (2026-10-18)](#112---2026-10-18)** — GitHub Repo Cards Studio, 10-Language i18n, & Collapsible Tab Groups
@@ -15,6 +17,49 @@ All notable changes, architectural milestones, and fixes for **VisualMark Studio
 * **[Version 1.0.2 (2026-10-11)](#102---2026-10-11)** — Auto-Update Progress Telemetry & SSRF Security Defense
 * **[Version 1.0.1 (2026-10-11)](#101---2026-10-11)** — Empty Workspace Experience, CI/CD Workflows & Titlebar Fixes
 * **[Version 1.0.0 (2026-10-10)](#100---2026-10-10)** — 🚀 Initial Public Launch of VisualMark Studio
+
+---
+
+## [1.2.1] - 2026-10-31
+
+### Added
+* **Multi-Platform Desktop Releases:** Official distribution for **Linux** (`.AppImage` & `.deb`) and **macOS** (`.dmg` & `.zip` for Apple Silicon `arm64` and Intel `x64`).
+* **Cross-Platform Python Sidecar:** Automatic runtime detection for `server.exe` and `server`, with automatic Unix execution permissions (`chmod +x`) and `python3` dev fallback.
+
+### Security & Hardening
+* **Workspace Boundary Confinement:** Native filesystem and Git IPC handlers strictly validate and confine all disk operations to authorized workspaces (`isPathWithinWorkspace`), canonicalizing paths via `fs.realpathSync` to block symlink and directory traversal escapes.
+* **IPC Origin & Sender Validation:** Privileged Electron IPC handlers validate `event.senderFrame` origin to verify that all requests originate from legitimate local UI frames.
+* **Strict Vector & Markdown Sanitization:** Hardened DOMPurify allowlists for all Mermaid diagrams and Markdown HTML previews, eliminating script injection and unsafe protocols.
+* **Windows AppContainer Sandbox Compliance:** Enforces `ALL APPLICATION PACKAGES` (`*S-1-15-2-1`) read/execute permissions, preventing Chromium sandbox initialization aborts.
+
+### Changed
+* **Streamlined Windows Distribution:** Restricted Windows packaging exclusively to the non-elevated NSIS setup installer (`VisualMark-Studio-Setup.exe`), removing redundant portable binaries to guarantee system `.md` file associations and reliable `electron-updater` background updates.
+* **Documentation Architecture:** Reorganized secondary guides into a dedicated `docs/` folder, keeping only essential repository entrypoints in the root.
+
+---
+
+## [1.2.0] - 2026-10-25
+
+### Added
+* **10-Theme Palette Suite & Top Bar Quick Switcher:**
+  * 10 hand-calibrated themes across Dark & Light modes (Tokyo Night, Dracula, GitHub Slate Light, GitHub Dark, One Dark, Solarized Dark, Solarized Light, Monokai Pro, Nord, and Synthwave '84).
+  * Fast Dark/Light mode toggle button pinned to the top header bar.
+  * Interactive theme picker flyout with color palette swatch dots and badge indicators.
+* **Glassmorphic Welcome Launcher Hub (`WelcomeLauncher.jsx`):**
+  * Streamlined start screen featuring Quick Start actions (Open Folder, Clone Repo, New File, Doc Generator).
+  * Integrated Interactive Live Playground launcher (`Playground.md`) pre-loaded with live Mermaid flowcharts, Shields.io badges, and markdown tables.
+  * Recent workspaces list with one-click path opening and clear history action.
+  * Visual studio exploration grid showcasing Badges, Diagrams, Tables, Directory Trees, Changelogs, and Contributors studios.
+* **15-Second Quick Setup Wizard Modal (`FirstTimeSetupModal.jsx`):**
+  * Modal onboarding wizard for new and returning users to configure themes, editor engines (Monaco Pro vs Basic), and default view modes.
+* **Source Control / Git Drawer Overhaul (`SourceControlDrawer.jsx`):**
+  * Redesigned commit composer with staged vs. unstaged change tracking, character validation, and Conventional Commits helper.
+* **Multi-Platform Desktop Distribution:**
+  * Official packaging for **Linux** (`.AppImage` & `.deb`) and **macOS** (`.dmg` & `.zip` for Apple Silicon `arm64` and Intel `x64`).
+
+### Changed
+* **Streamlined Windows Distribution:** Restricted Windows distribution to the dedicated non-elevated NSIS installer (`VisualMark-Studio-Setup.exe`), removing redundant portable binaries to guarantee system `.md` file associations and reliable `electron-updater` background updates.
+* **Local-First & Sandboxed Security Architecture:** Enforced workspace path containment (`isPathWithinWorkspace`), DOMPurify SVG/AST sanitization, zero background telemetry, and transparent user-initiated network boundaries.
 
 ---
 
