@@ -16,3 +16,4 @@
 * **[GitHub Repository](https://github.com/JagaTheGhost/visualmark-studio)**
 * **[Latest Releases (.exe)](https://github.com/JagaTheGhost/visualmark-studio/releases/latest)**
 * **[Report an Issue](https://github.com/JagaTheGhost/visualmark-studio/issues)**
+* **[💖 Support on GitHub Sponsors](https://github.com/sponsors/JagaTheGhost)**

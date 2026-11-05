@@ -6,6 +6,8 @@ All notable changes, architectural milestones, and fixes for **VisualMark Studio
 
 ## 📑 Version Index
 
+* **[Version 1.2.3 (2026-11-05)](#123---2026-11-05)** — 🎨 Studio Optimizations, Mindmap Architecture Rebuild, Native About Dialog & Sponsors Suite
+* **[Version 1.2.2 (2026-11-04)](#122---2026-11-04)** — ⚡ Delta Differential Updates & Minimalist Circular Download UI
 * **[Version 1.2.1 (2026-10-31)](#121---2026-10-31)** — 🛡️ Multi-Platform Desktop Releases, Security Confinement & Zero-Telemetry Transparency
 * **[Version 1.2.0 (2026-10-25)](#120---2026-10-25)** — 🎨 10-Theme Palette Suite, Multi-OS Expansion, Welcome Hub & Security Hardening
 * **[Version 1.1.4 (2026-10-19)](#114---2026-10-19)** — 📊 Diagram Studio Rebuild: 7 Visual Builders, 8 Themes & Monaco Tokenizer
@@ -17,6 +19,48 @@ All notable changes, architectural milestones, and fixes for **VisualMark Studio
 * **[Version 1.0.2 (2026-10-11)](#102---2026-10-11)** — Auto-Update Progress Telemetry & SSRF Security Defense
 * **[Version 1.0.1 (2026-10-11)](#101---2026-10-11)** — Empty Workspace Experience, CI/CD Workflows & Titlebar Fixes
 * **[Version 1.0.0 (2026-10-10)](#100---2026-10-10)** — 🚀 Initial Public Launch of VisualMark Studio
+
+---
+
+## [1.2.3] - 2026-11-05
+
+### Added
+* **Mermaid Studio Architecture & Mindmap Overhaul:**
+  * **3-Section Visual Mindmap Studio:** Complete rebuild of `MindmapVisualBuilder.jsx` featuring a Central Root Concept card with root shapes (`circle`, `rounded`, `square`, `cloud`, `bang`, `hexagon`), a foldable hierarchical tree outline with depth badges (`L1`–`L5`) and child counters, and a focused Branch Inspector with instant promote/indent and reordering controls.
+  * **Resilient Git Graph Compiler:** Hardened `compileGitGraph` with automatic initial commit enforcement on `main`, automatic undeclared branch creation on checkout, duplicate branch elimination, and self-merge guards.
+  * **Empty Subgraph & Cluster Defense:** Safeguarded `compileFlowchart` with bounding placeholder nodes for empty subgraphs to prevent Mermaid layout engine crashes and `(0, 0)` label overlap artifacts.
+  * **Adaptive Canvas Zoom to 500%:** Upgraded `DiagramCanvas.jsx` with non-passive mouse wheel and trackpad pinch zoom supporting smooth scaling up to 500% with adaptive acceleration steps.
+  * **Multi-Level Theme Color Scales:** Extended all 8 diagram themes (`Midnight Obsidian`, `Tokyo Night`, `Cyberpunk Neon`, etc.) with comprehensive `cScale0`–`cScale7` color palettes for vibrant, legible mindmap branches and nodes.
+* **Native About & System Diagnostics Dialog:** Modern 2-tab (`About` and `Credits & Backers`) dialog following VS Code / JetBrains desktop IDE standards, featuring 1-click diagnostic clipboard copying (`[ 📋 Copy System Info ]`), live version tag, `● Up to date` status dot, and foundational credits.
+* **GitHub Sponsorship Integration Suite:** Added repository funding manifest (`.github/FUNDING.yml`), subtle expandable hover pill (`💖 Sponsor`) in the status bar, top menu items (`💖 Support Development...`), and Command Palette shortcuts (`Help: Support VisualMark Studio (GitHub Sponsors)`).
+* **Export Milestone Gratitude Toasts:** Non-intrusive, rate-limited gratitude toasts triggered on major diagram, markdown, and hero banner exports to celebrate project usage and introduce sponsorship options.
+* **Multi-Platform Desktop Identity:** Universal `Downloads Available on Windows | macOS | Linux` release badge directing users to desktop packages across all supported OS environments.
+* **Interactive Screenshot Showcase:** High-resolution UI screenshots embedded directly in the repository README demonstrating split-pane Monaco editing, Mermaid Git graphs, mindmaps, and Shields badge creation.
+
+### Changed
+* **Documentation Single Source of Truth:** Consolidated all technical documentation, architectural specs, and QA procedures into the GitHub Wiki (`.wiki_staging`), eliminating redundant `docs/` files to prevent documentation drift.
+* **Optimized Download Conversion Funnel:** Repositioned the download section immediately after the visual screenshot gallery, preceded by a targeted value proposition callout to maximize user conversion without requiring back-scrolling.
+* **Streamlined Top Menu Dropdown:** Fixed dropdown flex spacing in TopMenuBar items to preserve standard menu alignment and typography.
+
+### Removed
+* **Redundant Docs Directory:** Pruned the legacy `docs/` folder in favor of the official GitHub Wiki.
+
+---
+
+## [1.2.2] - 2026-11-04
+
+### Added
+* **Minimalist Status Bar Circular Progress Ring:** Clean SVG circular progress indicator in the bottom Status Bar displaying the exact percentage inside the circle with smooth arc animation and detailed hover telemetry (transferred MB, total MB, transfer speed).
+* **Differential Delta Packaging:** Re-enabled NSIS blockmap (`.blockmap`) generation and multi-platform manifests (`latest*.yml`) in CI release workflows for efficient delta auto-updates.
+
+### Fixed
+* **Auto-Updater Background Download Initiation:** Fixed a state mismatch between renderer and main processes where detected updates remained at 0% without triggering download transfer.
+* **Windows Sidecar Process Shutdown on Restart:** Replaced asynchronous process termination with synchronous `spawnSync('taskkill')` to ensure `server.exe` releases file locks before the NSIS installer starts file extraction.
+* **CI/CD Artifact Staging:** Updated release workflow to include `*.blockmap` and `latest*.yml` manifests when publishing GitHub Releases.
+
+### Changed
+* **Delta Download Patch Optimization:** Slashing update download size from full ~170MB installer downloads down to **~5–15MB delta updates** for users upgrading between patch releases.
+* **Pruned Redundant Download Indicators:** Removed distracting floating tabs in the document tab strip, tab header progress badges, linear progress banners, and noisy in-flight download toast notifications.
 
 ---
 
